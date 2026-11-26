@@ -135,7 +135,7 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>
 
 (()=>{const d=document.getElementById('ld');if(d){const go=()=>{d.classList.add('out');setTimeout(()=>d.remove(),600)};setTimeout(go,1500)}
 const f=document.getElementById('cf');if(!f)return;const st=f.querySelector('.st'),bt=f.querySelector('button');
-f.addEventListener('submit',async e=>{e.preventDefault();const n=f.name.value.trim(),m=f.email.value.trim(),t=f.message.value.trim();if(f._gotcha.value)return;
+f.addEventListener('submit',async e=>{e.preventDefault();const E=f.elements,n=E['name'].value.trim(),m=E['email'].value.trim(),t=E['message'].value.trim();if(E['_gotcha'].value)return;
 const mailto='mailto:anakerolos@gmail.com?subject='+encodeURIComponent('رسالة من البورتفوليو: '+n)+'&body='+encodeURIComponent(t+'\n\n'+n+' ('+m+')');
 bt.disabled=true;st.textContent='جاري الإرسال...';
 try{const r=await fetch('https://formsubmit.co/ajax/anakerolos@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:m,message:t,_subject:'رسالة جديدة من البورتفوليو',_captcha:'false'})});const j=await r.json();if(r.ok&&(j.success==='true'||j.success===true)){st.textContent='✓ وصلت رسالتك، هرد عليك قريب';f.reset()}else throw 0}
